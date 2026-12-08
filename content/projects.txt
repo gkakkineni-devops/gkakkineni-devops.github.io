@@ -74,7 +74,7 @@ flow:
   - Everyone, or abort
 decisions:
   - Test it on a real cluster | Linting and schema checks can't tell you that a rollout aborts. CI creates a throwaway kind cluster, installs Argo Rollouts and runs the release test.
-  - Ship a good release and a broken one | The test releases the yellow version, then an image tag that doesn't exist. It checks the broken one fails, and that the stable Service still answers 200 on the last good version. That last check is the point of the whole project.
+  - Ship a good release and two bad ones | The test releases the yellow version, then an image tag that doesn't exist, then a version that starts fine but fails the check. It checks both bad ones are stopped, and after the broken image that the stable Service still answers 200 on the last good version. Users never losing the working version is the point of the whole project.
   - Set a deadline | Without a progress deadline, a pod stuck pulling a missing image holds a release for ten minutes before Kubernetes gives up. With it, the bad-release test finishes in minutes.
   - Keep Helm and Argo apart | Both use double curly braces for templates. The chart escapes Argo's canary-service variable, otherwise Helm tries to fill it in and the analysis breaks.
   - Run Trivy from its Docker image | My first workflow used a Trivy action version that didn't exist. Running the image pins the version and behaves the same on my laptop as in CI.
