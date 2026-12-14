@@ -11,7 +11,7 @@ role: Designed, built and tested it
 results:
   - 5 | containers from one command
   - 6 | alert rules, each with a severity and a runbook line
-  - 5 | unit tests on the alert rules, run on every push
+  - 7 | unit tests on the alert rules, run on every push
 situation:
   - Monitoring usually gets built by clicking around, and nobody tests it. The first time you find out an alert rule has a typo is during an outage, when nobody gets paged. I wanted a stack where the alerts are code, the dashboard is code, and CI proves that a real failure produces a real alert.
   - A tiny Python service sits inside it only to give the monitoring something to watch. You can make it fail on purpose, which is how the tests work.
